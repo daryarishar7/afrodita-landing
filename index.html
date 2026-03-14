@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afrodita.shop — аффирмации богатства</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fefaf5;
+            color: #4a3f3a;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* header */
+        .header {
+            padding: 30px 0 15px;
+            text-align: center;
+            border-bottom: 2px solid #f3d9d1;
+        }
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #c45d42;
+        }
+        .logo span {
+            font-weight: 300;
+            color: #b28b7a;
+        }
+        .subhead {
+            font-size: 1.2rem;
+            color: #7b5e52;
+            margin-top: 8px;
+            font-weight: 400;
+        }
+        /* hero */
+        .hero {
+            padding: 60px 0 40px;
+            background: linear-gradient(120deg, #fff1ea, #ffeae1);
+            border-radius: 0 0 50px 50px;
+        }
+        .hero-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+        .hero-text {
+            flex: 1 1 300px;
+        }
+        .hero-text h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            color: #3e2e28;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .hero-text h1 i {
+            color: #d98f6b;
+            margin-right: 10px;
+        }
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #5f4b41;
+        }
+        .badge {
+            display: inline-block;
+            background: #ffffffb3;
+            backdrop-filter: blur(4px);
+            padding: 12px 25px;
+            border-radius: 40px;
+            box-shadow: 0 6px 18px #e2c7bb;
+            font-weight: 600;
+            color: #ac4e2e;
+            font-size: 1.1rem;
+            border: 1px solid #f5cfbf;
+        }
+        .hero-image {
+            flex: 1 1 300px;
+            text-align: center;
+        }
+        .hero-image img {
+            max-width: 280px;
+            filter: drop-shadow(0 20px 20px #dbb6a8);
+        }
+        .price-tag {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ad5b41;
+            margin-left: 10px;
+        }
+        /* блок бесплатных аффирмаций */
+        .free-block {
+            background: #ffffffd9;
+            backdrop-filter: blur(8px);
+            border-radius: 60px 60px 30px 30px;
+            padding: 40px 30px;
+            margin: 50px 0;
+            border: 2px dashed #eac5b8;
+            box-shadow: 0 10px 30px #f2dbd1;
+        }
+        .free-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .free-title h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #3f2d25;
+        }
+        .gift-icon {
+            background: #dbb7ab;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        .affirmation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .affirmation-item {
+            background: white;
+            border-radius: 40px;
+            padding: 15px 18px;
+            box-shadow: 0 4px 10px #f0dbd2;
+            font-weight: 500;
+            color: #4f3a32;
+            border-left: 6px solid #efb6a1;
+            transition: 0.2s;
+        }
+        .affirmation-item i {
+            color: #c45d42;
+            margin-right: 8px;
+        }
+        .affirmation-item:hover {
+            background: #fdefe9;
+            transform: translateY(-3px);
+        }
+        /* карточки продуктов */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin: 60px 0 30px;
+            color: #422f28;
+        }
+        .section-title i {
+            color: #ca7557;
+        }
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        .product-card {
+            background: white;
+            border-radius: 48px 48px 30px 30px;
+            padding: 30px 25px;
+            flex: 1 1 250px;
+            max-width: 300px;
+            box-shadow: 0 25px 40px -15px #dbbeb0;
+            transition: 0.3s ease;
+            border: 1px solid #f8ddd2;
+            position: relative;
+        }
+        .product-card.popular {
+            transform: scale(1.02);
+            border: 3px solid #d18d71;
+            box-shadow: 0 30px 40px -12px #bb7f68;
+        }
+        .popular-tag {
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            background: #d18d71;
+            color: white;
+            padding: 8px 22px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+        .product-card h3 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: #34231d;
+            margin-bottom: 10px;
+        }
+        .product-card .count {
+            font-size: 1.3rem;
+            background: #f2e0d9;
+            display: inline-block;
+            padding: 4px 18px;
+            border-radius: 60px;
+            margin: 10px 0 15px;
+            font-weight: 600;
+            color: #a14f35;
+        }
+        .price {
+            font-size: 2.7rem;
+            font-weight: 700;
+            color: #3f2a22;
+            margin: 20px 0;
+        }
+        .price small {
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: #8b6c5f;
+        }
+        .price .old-price {
+            font-size: 1.5rem;
+            color: #ba988b;
+            text-decoration: line-through;
+            margin-right: 10px;
+            font-weight: 400;
+        }
+        .btn {
+            background: #c7795b;
+            color: white;
+            border: none;
+            border-radius: 60px;
+            padding: 16px 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 8px 18px #e7b9a8;
+            margin: 15px 0 10px;
+            font-family: 'Quicksand', sans-serif;
+        }
+        .btn:hover {
+            background: #b55d3e;
+            transform: scale(0.98);
+        }
+        .features {
+            list-style: none;
+            text-align: left;
+            margin-top: 20px;
+        }
+        .features li {
+            margin: 12px 0;
+            font-weight: 500;
+        }
+        .features i {
+            color: #b9684b;
+            width: 25px;
+        }
+        .special-text {
+            background: #ffede6;
+            border-radius: 30px;
+            padding: 12px;
+            font-weight: 600;
+            color: #a94828;
+        }
+        /* дополнительный четвертый продукт (999) */
+        .cards-extra {
+            margin-top: 30px;
+            justify-content: center;
+        }
+        .big-card {
+            max-width: 380px;
+            background: #fcede9;
+            border: 2px solid #d68d70;
+        }
+        .bonus {
+            background: #ebc9bc;
+            border-radius: 30px;
+            padding: 8px 20px;
+            font-weight: 600;
+            color: #4f2b1d;
+            margin: 15px 0;
+        }
+        /* footer */
+        .footer {
+            text-align: center;
+            padding: 50px 0 30px;
+            margin-top: 60px;
+            border-top: 2px solid #f0d3c8;
+            color: #6f554a;
+        }
+        .icon-lg {
+            font-size: 3rem;
+            color: #cf8b70;
+            margin-bottom: 10px;
+        }
+        @media (max-width: 700px) {
+            .hero-text h1 { font-size: 2.2rem; }
+            .free-title h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <div class="logo">Afrodita<span>.shop</span></div>
+            <div class="subhead">🌸 твой источник женской силы и изобилия</div>
+        </div>
+    </div>
+
+    <div class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1><i class="fas fa-sparkles"></i> Аффирмации, которые меняют реальность</h1>
+                <p>Настрой своё подсознание на волну богатства. Короткие фразы с высокой вибрацией — для твоей новой финансовой истории.</p>
+                <div class="badge">
+                    <i class="fas fa-star"></i> Более 500 женщин уже выбрали Afrodita
+                </div>
+                <div style="margin-top: 25px;">
+                    <span class="price-tag">от 0 ₽</span>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- символ изобилия -->
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='90' fill='%23fae1d7' /%3E%3Cpath fill='%23d68d72' d='M110,70 L140,110 L100,130 L60,110 L90,70 L110,70' /%3E%3Ccircle cx='100' cy='100' r='30' fill='%23ffe8d4' /%3E%3Ctext x='100' y='108' font-size='40' text-anchor='middle' fill='%2395533b' font-family='Quicksand' font-weight='bold'%3E₽%3C/text%3E%3C/svg%3E" alt="изобилие">
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- БЕСПЛАТНО: 15 аффирмаций (группа) -->
+        <div class="free-block">
+            <div class="free-title">
+                <div class="gift-icon"><i class="fas fa-gift"></i></div>
+                <h2>15 бесплатных аффирмаций богатства</h2>
+                <span style="margin-left: auto; background: #eccfc3; padding: 8px 25px; border-radius: 60px; font-weight: 600;">вход — 0 ₽</span>
+            </div>
+            <p style="margin-bottom: 20px; font-size: 1.1rem;">💌 Начни прямо сейчас — эти фразы активируют энергию денег. Забирай в свою копилку:</p>
+            <div class="affirmation-grid">
+                <!-- 15 аффирмаций -->
+                <div class="affirmation-item"><i class="fas fa-seedling"></i> Деньги приходят ко мне легко и регулярно.</div>
+                <div class="affirmation-item"><i class="fas fa-seedling"></i> Я открыта для денежного потока.</div>
+                <div class="affirmation-item"><i class="fas fa-seedling"></i> Я достойна богатства и роскоши.</div>
+                <div class="affirmation-item"><i class="fas fa-seedling"></i> Мои доходы постоянно растут.</div>
+                <div class="affirmation-item"><i class="fas fa-seedling"></i> Я притягиваю крупные суммы.</div>
+                <div class="affirmation-item"><i class="fas fa-seedling"></i> Деньги любят меня, я люблю деньги.</div>
+                <div class="affirmation-item"><i class="fas fa-seedling"></i> Каждый день мой капитал увеличивается.</div>
+                <div class="affirmation-item"><i class="fas fa-seedling"></i> Я с радостью принимаю подарки и деньги.</div>
+                <div class="affirmation-item"><i class="fas fa-seedling"></i> У меня всегда больше, чем нужно.</div>
+                <div class="affirmation-item"><i class="fas fa-seedling"></i> Мои мысли творят моё богатство.</div>
+                <div class="affirmation-item"><i class="fas fa-seedling"></i> Вселенная щедра ко мне.</div>
+                <div class="affirmation-item"><i class="fas fa-seedling"></i> Я привлекаю выгодные возможности.</div>
+                <div class="affirmation-item"><i class="fas fa-seedling"></i> Мои сбережения с каждым днём растут.</div>
+                <div class="affirmation-item"><i class="fas fa-seedling"></i> Я живу в изобилии и благодарности.</div>
+                <div class="affirmation-item"><i class="fas fa-seedling"></i> Моя финансовая энергия мощная и чистая.</div>
+            </div>
+            <div style="text-align: right; margin-top: 20px; color: #855f51;"><i class="fab fa-telegram"></i> бесплатно · подпишись на группу</div>
+        </div>
+
+        <h2 class="section-title"><i class="fas fa-crown"></i> выбери свою глубину</h2>
+
+        <!-- Первые 3 продукта: 50 / 599 , 100 / 999, 150/1899 -->
+        <div class="cards">
+            <!-- карточка 2 (самая дешёвая, цена чашки кофе) 50шт / 599₽ -->
+            <div class="product-card">
+                <h3>☕️ Кофейная</h3>
+                <div class="count">50 аффирмаций</div>
+                <div class="price"><small>всего</small> 599 ₽</div>
+                <button class="btn">Выбрать легкость</button>
+                <ul class="features">
+                    <li><i class="fas fa-check-circle"></i> Базовый денежный настрой</li>
+                    <li><i class="fas fa-check-circle"></i> Убирают блокады</li>
+                    <li><i class="fas fa-check-circle"></i> PDF-файл + аудио</li>
+                </ul>
+                <div style="font-size:0.9rem; color:#8e6a5c;">★ цена одной чашки кофе</div>
+            </div>
+
+            <!-- карточка 3: 100 аффирмаций / 999₽ -->
+            <div class="product-card popular">
+                <div class="popular-tag">🔥 Хит</div>
+                <h3>💎 Бриллиантовая</h3>
+                <div class="count">100 аффирмаций</div>
+                <div class="price"><span class="old-price">1 990</span> 999 ₽</div>
+                <button class="btn">Выбрать силу</button>
+                <ul class="features">
+                    <li><i class="fas fa-check-circle"></i> Глубокая проработка</li>
+                    <li><i class="fas fa-check-circle"></i> + медитация под код</li>
+                    <li><i class="fas fa-check-circle"></i> 100 фраз на богатство</li>
+                </ul>
+                <div class="special-text">⭐ самая популярная</div>
+            </div>
+
+            <!-- карточка 4 (150шт / 1899₽) полный набор -->
+            <div class="product-card">
+                <h3>👑 Королевская</h3>
+                <div class="count">150 аффирмаций</div>
+                <div class="price"><span class="old-price">2 500</span> 1 899 ₽</div>
+                <button class="btn">Выбрать максимум</button>
+                <ul class="features">
+                    <li><i class="fas fa-check-circle"></i> Самые эффективные 150</li>
+                    <li><i class="fas fa-check-circle"></i> Эксклюзивный эфир</li>
+                    <li><i class="fas fa-check-circle"></i> Закрытый чат</li>
+                </ul>
+                <div>🔥 полная коллекция</div>
+            </div>
+        </div>
+
+        <!-- Четвертый специальный продукт: 100+10 доп. за 999 -->
+        <div style="display: flex; justify-content: center; margin: 40px 0;">
+            <div class="product-card big-card" style="max-width: 350px;">
+                <h3><i class="fas fa-moon"></i> Лунная серия</h3>
+                <div class="count">100 + 10 бонусных</div>
+                <div class="price">999 ₽</div>
+                <div class="bonus"><i class="fas fa-star"></i> включает 10 сакральных аффирмаций на богатство рода</div>
+                <button class="btn">Получить 110 фраз</button>
+                <ul class="features">
+                    <li><i class="fas fa-check-circle"></i> те же 100 мощных + 10 уникальных</li>
+                    <li><i class="fas fa-check-circle"></i> тетрадь упражнений</li>
+                    <li><i class="fas fa-check-circle"></i> энергетическая аудиозапись</li>
+                </ul>
+                <p style="margin-top:10px;"><i class="fas fa-gem"></i> доп. аффирмации только здесь</p>
+            </div>
+        </div>
+
+        <!-- сверка: все варианты в наличии: бесплатно 15, 50/599, 100/999, 150/1899, и отдельно 100+10/999 -->
+        <div style="background: #f5e3db; border-radius: 60px; padding: 30px; text-align: center; margin: 50px 0;">
+            <i class="fas fa-list-check icon-lg"></i>
+            <h3 style="font-size: 2rem;">Выбери свой пакет изобилия</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; font-weight: 600; margin: 30px 0;">
+                <span style="background: white; padding: 10px 25px; border-radius: 60px;">🌸 15 бесплатно</span>
+                <span style="background: white; padding: 10px 25px; border-radius: 60px;">🌸 50 — 599₽</span>
+                <span style="background: white; padding: 10px 25px; border-radius: 60px;">🌸 100 — 999₽</span>
+                <span style="background: white; padding: 10px 25px; border-radius: 60px;">🌸 150 — 1899₽</span>
+                <span style="background: white; padding: 10px 25px; border-radius: 60px;">🌸 100+10 — 999₽</span>
+            </div>
+            <p>✨ В каждом наборе только работающие, вибрационные фразы от Afrodita.shop</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="container">
+            <i class="fas fa-otter" style="font-size: 2.5rem; color: #c7795b;"></i>
+            <p style="margin: 15px 0 5px;">Afrodita.shop — твои крылья для денег</p>
+            <p>© 2025 | С любовью и вибрациями изобилия</p>
+            <div style="margin: 20px 0;">
+                <i class="fab fa-telegram" style="font-size: 1.8rem; margin: 0 10px; color: #b65f44;"></i>
+                <i class="fab fa-whatsapp" style="font-size: 1.8rem; margin: 0 10px; color: #b65f44;"></i>
+                <i class="fab fa-instagram" style="font-size: 1.8rem; margin: 0 10px; color: #b65f44;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- дополнительно: сообщение об аффирмациях -->
+    <div style="position: fixed; bottom: 20px; right: 20px; background: #dda58e; color: white; padding: 15px 25px; border-radius: 60px; box-shadow: 0 5px 20px #b4826b; font-weight: 600;">
+        💬 15 бесплатных уже твои 🎁
+    </div>
+</body>
+</html>
